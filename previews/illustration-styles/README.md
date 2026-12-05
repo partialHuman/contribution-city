@@ -11,84 +11,84 @@ Click any preview to open its SVG.
 <table>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_navy-cyan.png"><img src="pixel-art_calendar_navy-cyan.png" width="100%" alt="Pixel art — Navy Cyan"></a>
+<a href="pixel-art-navy-cyan.svg"><img src="pixel-art-navy-cyan.svg" width="100%" alt="Pixel art — Navy Cyan"></a>
 <strong>navy-cyan</strong><br>
 <code>--theme navy-cyan</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_matrix-green.png"><img src="pixel-art_calendar_matrix-green.png" width="100%" alt="Pixel art — Matrix Green"></a>
+<a href="pixel-art-matrix-green.svg"><img src="pixel-art-matrix-green.svg" width="100%" alt="Pixel art — Matrix Green"></a>
 <strong>matrix-green</strong><br>
 <code>--theme matrix-green</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_sunset-neon.png"><img src="pixel-art_calendar_sunset-neon.png" width="100%" alt="Pixel art — Sunset Neon"></a>
+<a href="pixel-art-sunset-neon.svg"><img src="pixel-art-sunset-neon.svg" width="100%" alt="Pixel art — Sunset Neon"></a>
 <strong>sunset-neon</strong><br>
 <code>--theme sunset-neon</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_monochrome-slate.png"><img src="pixel-art_calendar_monochrome-slate.png" width="100%" alt="Pixel art — Monochrome Slate"></a>
+<a href="pixel-art-monochrome-slate.svg"><img src="pixel-art-monochrome-slate.svg" width="100%" alt="Pixel art — Monochrome Slate"></a>
 <strong>monochrome-slate</strong><br>
 <code>--theme monochrome-slate</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_solar-amber.png"><img src="pixel-art_calendar_solar-amber.png" width="100%" alt="Pixel art — Solar Amber"></a>
+<a href="pixel-art-solar-amber.svg"><img src="pixel-art-solar-amber.svg" width="100%" alt="Pixel art — Solar Amber"></a>
 <strong>solar-amber</strong><br>
 <code>--theme solar-amber</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_profile.png"><img src="pixel-art_calendar_profile.png" width="100%" alt="Pixel art — Profile"></a>
+<a href="pixel-art-profile.svg"><img src="pixel-art-profile.svg" width="100%" alt="Pixel art — Profile"></a>
 <strong>profile</strong><br>
 <code>--theme profile</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_profile-light.png"><img src="pixel-art_calendar_profile-light.png" width="100%" alt="Pixel art — Profile Light"></a>
+<a href="pixel-art-profile-light.svg"><img src="pixel-art-profile-light.svg" width="100%" alt="Pixel art — Profile Light"></a>
 <strong>profile-light</strong><br>
 <code>--theme profile-light</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art-navy_calendar_cyan-light.png"><img src="pixel-art_calendar_navy-cyan-light.png" width="100%" alt="Pixel art — Navy Cyan Light"></a>
+<a href="pixel-art-navy-cyan-light.svg"><img src="pixel-art-navy-cyan-light.svg" width="100%" alt="Pixel art — Navy Cyan Light"></a>
 <strong>navy-cyan-light</strong><br>
 <code>--theme navy-cyan-light</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_neon-harbor.png"><img src="pixel-art_calendar_neon-harbor.png" width="100%" alt="Pixel art — Neon Harbor"></a>
+<a href="pixel-art-neon-harbor.svg"><img src="pixel-art-neon-harbor.svg" width="100%" alt="Pixel art — Neon Harbor"></a>
 <strong>neon-harbor</strong><br>
 <code>--theme neon-harbor</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_cyberpunk.png"><img src="pixel-art_calendar_cyberpunk.png" width="100%" alt="Pixel art — Cyberpunk"></a>
+<a href="pixel-art-cyberpunk.svg"><img src="pixel-art-cyberpunk.svg" width="100%" alt="Pixel art — Cyberpunk"></a>
 <strong>cyberpunk</strong><br>
 <code>--theme cyberpunk</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_emerald-matrix.png"><img src="pixel-art_calendar_emerald-matrix.png" width="100%" alt="Pixel art — Emerald Matrix"></a>
+<a href="pixel-art-emerald-matrix.svg"><img src="pixel-art-emerald-matrix.svg" width="100%" alt="Pixel art — Emerald Matrix"></a>
 <strong>emerald-matrix</strong><br>
 <code>--theme emerald-matrix</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_copper-forge.png"><img src="pixel-art_calendar_copper-forge.png" width="100%" alt="Pixel art — Copper Forge"></a>
+<a href="pixel-art-copper-forge.svg"><img src="pixel-art-copper-forge.svg" width="100%" alt="Pixel art — Copper Forge"></a>
 <strong>copper-forge</strong><br>
 <code>--theme copper-forge</code>
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_arctic-glass.png"><img src="pixel-art_calendar_arctic-glass.png" width="100%" alt="Pixel art — Arctic Glass"></a>
+<a href="pixel-art-arctic-glass.svg"><img src="pixel-art-arctic-glass.svg" width="100%" alt="Pixel art — Arctic Glass"></a>
 <strong>arctic-glass</strong><br>
 <code>--theme arctic-glass</code>
 </td>
 <td align="center" width="50%">
-<a href="pixel-art_calendar_sunset-grid.png"><img src="pixel-art_calendar_sunset-grid.png" width="100%" alt="Pixel art — Sunset Grid"></a>
+<a href="pixel-art-sunset-grid.svg"><img src="pixel-art-sunset-grid.svg" width="100%" alt="Pixel art — Sunset Grid"></a>
 <strong>sunset-grid</strong><br>
 <code>--theme sunset-grid</code>
 </td>
