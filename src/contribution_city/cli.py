@@ -24,6 +24,7 @@ from contribution_city.renderer.presets import (
     HEIGHT_PRESET_NAMES,
     VIEW_ANGLE_NAMES,
 )
+from contribution_city.renderer.styles import STYLE_NAMES, STYLE_SPECS
 from contribution_city.renderer.svg import APPEARANCES, BACKGROUND_MODES, HEIGHT_MODES, LAYOUTS
 from contribution_city.renderer.themes import LIGHT_PAIRS, THEMES
 
@@ -38,6 +39,11 @@ def _layout_lines() -> str:
     return "\n".join(
         f"  {name:<{width}}  {spec.description}" for name, spec in LAYOUT_SPECS.items()
     )
+
+
+def _style_lines() -> str:
+    width = max(len(name) for name in STYLE_SPECS)
+    return "\n".join(f"  {name:<{width}}  {spec.description}" for name, spec in STYLE_SPECS.items())
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -62,6 +68,10 @@ Examples:
   contribution-city generate --input examples/sample-contributions.json --layout floating-island --background transparent-sky
   contribution-city generate --input examples/sample-contributions.json --layout wireframe --theme arctic-glass
 
+  # New in 1.4: illustration styles (how the city is drawn; independent of theme and layout)
+  contribution-city generate --input examples/sample-contributions.json --illustration-style pixel-art --theme sunset-neon
+  contribution-city generate --input examples/sample-contributions.json --illustration-style pixel-art --theme profile-light --no-scenery
+
   # Offline data can be limited to a year or a date range
   contribution-city generate --input examples/sample-contributions.json --from 2025-03-01 --to 2025-06-30
 
@@ -74,12 +84,19 @@ Available Themes:
 Layouts:
 {layouts}
 
+Illustration styles (--illustration-style; how buildings and scenery are drawn):
+{styles}
+  The styles other than isometric draw their own scene: the camera options (--view-angle other than
+  isometric, --view-elevation), tile size, --building-style solid and --appearance auto are rejected
+  with them, and --no-stars, --no-platform, --no-header and --no-fit have no effect.
+
 Backgrounds: solid | transparent | transparent-sky | auto   (--background overrides --transparent)
 Light/dark: use --appearance auto with a theme that has a light variant ({pairs}) to embed both
 palettes in one SVG, or generate a dark and a light file and switch them with an HTML <picture>.
 Precedence: built-in defaults < configuration file < command-line options.
 """.replace("{themes}", _theme_lines())
         .replace("{layouts}", _layout_lines())
+        .replace("{styles}", _style_lines())
         .replace("{pairs}", ", ".join(LIGHT_PAIRS)),
     )
 
@@ -132,6 +149,20 @@ Precedence: built-in defaults < configuration file < command-line options.
             "--layout",
             choices=list(LAYOUTS),
             help="Grid layout style (default: calendar)",
+        )
+        p.add_argument(
+            "--illustration-style",
+            dest="illustration_style",
+            choices=list(STYLE_NAMES),
+            help="How the city is drawn: isometric (default) or pixel-art; independent of --theme "
+            "and --layout",
+        )
+        p.add_argument(
+            "--no-scenery",
+            dest="show_scenery",
+            action="store_false",
+            default=None,
+            help="pixel-art: leave out the mountains, water, bridge, bushes and road",
         )
         p.add_argument("--width", type=int, help="Canvas width in pixels (min 300)")
         p.add_argument("--height", type=int, help="Canvas height in pixels (min 200)")
@@ -191,21 +222,21 @@ Precedence: built-in defaults < configuration file < command-line options.
             dest="show_stars",
             action="store_false",
             default=None,
-            help="Disable sky constellation stars",
+            help="Disable sky constellation stars (isometric style)",
         )
         p.add_argument(
             "--no-header",
             dest="show_header",
             action="store_false",
             default=None,
-            help="Disable developer HUD stats header overlay",
+            help="Disable developer HUD stats header overlay (isometric style; pixel-art draws none)",
         )
         p.add_argument(
             "--no-platform",
             dest="show_platform",
             action="store_false",
             default=None,
-            help="Disable ground plinth platform beneath the city",
+            help="Disable ground plinth platform beneath the city (isometric style)",
         )
         p.add_argument(
             "--title",
@@ -311,6 +342,10 @@ def build_config(args: argparse.Namespace) -> AppConfig:
         config.theme = args.theme
     if args.layout is not None:
         config.layout = args.layout
+    if args.illustration_style is not None:
+        config.illustration_style = args.illustration_style
+    if args.show_scenery is not None:
+        config.city.show_scenery = args.show_scenery
     if args.token is not None:
         config.token = args.token
     if args.appearance is not None:

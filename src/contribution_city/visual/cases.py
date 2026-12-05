@@ -72,6 +72,11 @@ class VisualCase:
         data["max_building_height"] = renderer.max_height
         data["view_elevation"] = round(renderer.view_elevation, 3)
         data.pop("view_angle", None)
+        if cfg.illustration_style == "isometric":
+            # Settings of other styles do not change an isometric render. Dropping them keeps the
+            # keys of every existing case (and so its approved baseline) exactly as before.
+            data.pop("illustration_style", None)
+            data.pop("show_scenery", None)
         return data
 
     def effective_key(self) -> str:
@@ -396,6 +401,35 @@ def raw_cases() -> list[VisualCase]:
             baseline=True,
         ),
     ]
+
+    # Illustration styles. Gallery and structural tests only: a baseline is written only by
+    # `contribution-city visual approve --yes --case ID`, after a human has looked at the image.
+    cases += [
+        _case(
+            f"style-pixel-art-{name}",
+            f"pixel-art ({name})",
+            tags=("illustration-style", "pixel-art"),
+            options={"illustration_style": "pixel-art", "theme": name},
+        )
+        for name in THEMES
+    ]
+    cases += [
+        _case(
+            f"style-pixel-art-layout-{layout}",
+            f"pixel-art ({layout})",
+            tags=("illustration-style", "pixel-art", "layout"),
+            options={"illustration_style": "pixel-art", "layout": layout},
+        )
+        for layout in ("compact", "dense-grid", "downtown")
+    ]
+    cases.append(
+        _case(
+            "style-pixel-art-no-scenery",
+            "pixel-art (no scenery)",
+            tags=("illustration-style", "pixel-art"),
+            options={"illustration_style": "pixel-art", "show_scenery": False},
+        )
+    )
 
     # Header on (text rendering depends on installed fonts, so no pixel comparison)
     cases += [
