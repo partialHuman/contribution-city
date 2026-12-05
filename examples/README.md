@@ -15,7 +15,7 @@ Everything in the code blocks is copy-paste ready and uses only options that exi
 13. [Size](#13-size-width-height-scale-auto-fit) | 14. [Output path](#14-output-path)
 15. [Commit or artifact](#15-commit-the-svg-or-upload-it-as-an-artifact) | 16. [Show it in your profile](#16-show-it-in-your-profile-readme)
 17. [Private contributions](#17-private-contributions-and-token-permissions) | 18. [Troubleshooting](#18-common-failures-and-how-to-diagnose-them)
-19. [Every option](#19-every-option-with-accepted-values-and-defaults)
+19. [Every option](#19-every-option-with-accepted-values-and-defaults) | 20. [Illustration styles](#20-illustration-styles)
 
 Ready-made files: [`workflows/`](workflows/) (GitHub Actions) and [`config/`](config/) (YAML
 configurations). A browsable gallery of every option is in [`../previews/`](../previews/README.md).
@@ -375,6 +375,8 @@ Action inputs (also CLI flags with the same name after `--`, and YAML keys with 
 | `token` | `github.token` | a token |
 | `theme` | `navy-cyan` | `navy-cyan`, `matrix-green`, `sunset-neon`, `monochrome-slate`, `solar-amber`, `profile`, `profile-light`, `navy-cyan-light`, `neon-harbor`, `cyberpunk`, `emerald-matrix`, `copper-forge`, `arctic-glass`, `sunset-grid` |
 | `layout` | `calendar` | `calendar`, `compact`, `dense-grid`, `downtown`, `floating-island`, `wireframe` |
+| `illustration-style` | `isometric` | `isometric`, `pixel-art` (see [section 20](#20-illustration-styles)) |
+| `scenery` | `true` | `true`, `false` (only for `pixel-art`: mountains, water, bridge, bushes, road) |
 | `height-preset` | empty (= `standard`) | `standard`, `tall`, `custom` |
 | `height-mode` | `power` | `power`, `linear`, `sqrt`, `log` |
 | `scale` | empty | 0.1 to 5 |
@@ -402,3 +404,48 @@ Output: `svg-path`.
 Defaults are identical in the command line, YAML and the action. "Empty" means "not set": the
 tool then uses the built-in default shown in brackets. Precedence: built-in defaults < YAML file <
 action input / command-line option.
+
+## 20. Illustration styles
+
+The theme chooses the colours, the layout chooses where each day goes, the height settings choose how
+tall a busy day is, and the viewing angle chooses the camera of the isometric city. The
+**illustration style** chooses how everything is *drawn*. It is independent of the other four.
+
+| `illustration-style` | Result |
+|---|---|
+| `isometric` (default) | The original isometric skyline, unchanged from earlier releases |
+| `pixel-art` | A retro pixel-art scene: sky, sun, mountains, water, a bridge, bushes and a road around your city |
+
+Use it in the workflow like any other input
+([`workflows/pixel-art-city.yml`](workflows/pixel-art-city.yml) is a complete example):
+
+```yaml
+- name: Generate the pixel-art city
+  uses: partialHuman/contribution-city@v1
+  with:
+    username: ${{ github.repository_owner }}
+    token: ${{ secrets.GITHUB_TOKEN }}
+    illustration-style: pixel-art
+    theme: sunset-neon
+    output: assets/contribution-city-pixel-art.svg
+```
+
+Or in a YAML configuration ([`config/pixel-art.yaml`](config/pixel-art.yaml)):
+
+```yaml
+theme: sunset-neon
+illustration_style: pixel-art
+```
+
+Good to know:
+
+- `pixel-art` supports the layouts `calendar`, `compact`, `dense-grid` and `downtown`. Choosing
+  `floating-island` or `wireframe` stops with a message that lists the supported layouts.
+- The camera settings do not apply (`view-angle` other than `isometric`, `view-elevation`), nor a
+  changed tile size, `building-style: solid` or `appearance: auto`. They are rejected, never ignored
+  silently. `view-angle: isometric`, the default, is always fine.
+- `scenery: false` (or `show_scenery: false`) draws only the city on a plain sky and ground.
+- No header text is drawn; `tooltips: false` makes the file about 30 KB smaller.
+- A light theme with a warm accent (`profile-light`) gets an early-morning scene.
+- The full table, the data mapping and the file-size notes are in
+  [`../docs/illustration-styles.md`](../docs/illustration-styles.md).

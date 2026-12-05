@@ -51,6 +51,8 @@ DEFAULTS = {
     "IN_USERNAME": "",
     "IN_THEME": ACTION["inputs"]["theme"]["default"],
     "IN_LAYOUT": ACTION["inputs"]["layout"]["default"],
+    "IN_ILLUSTRATION_STYLE": ACTION["inputs"]["illustration-style"]["default"],
+    "IN_SCENERY": ACTION["inputs"]["scenery"]["default"],
     "IN_APPEARANCE": ACTION["inputs"]["appearance"]["default"],
     "IN_HEIGHT_MODE": ACTION["inputs"]["height-mode"]["default"],
     "IN_YEARS": "",
@@ -325,3 +327,43 @@ class TestNewV13Inputs:
             inputs["layout"]["default"] == "calendar"
             and inputs["height-mode"]["default"] == "power"
         )
+
+
+class TestIllustrationStyleInputs:
+    """The ``illustration-style`` and ``scenery`` inputs (new in 1.4)."""
+
+    def test_default_style_is_the_isometric_city(self, consumer: Path) -> None:
+        proc, _ = run_action(consumer)
+        assert proc.returncode == 0, proc.stderr
+        assert "Pixel-art city scene" not in (consumer / "dist/city.svg").read_text()
+
+    def test_pixel_art_input_writes_a_pixel_art_scene(self, consumer: Path) -> None:
+        # the action always passes --view-angle isometric (its default): that must keep working
+        proc, out = run_action(consumer, IN_ILLUSTRATION_STYLE="pixel-art", IN_THEME="sunset-neon")
+        assert proc.returncode == 0, proc.stderr
+        svg = (consumer / "dist/city.svg").read_text()
+        assert "Pixel-art city scene" in svg and check_svg(svg).ok
+        assert "svg-path=dist/city.svg" in out.read_text()
+
+    def test_scenery_false_leaves_out_the_landscape(self, consumer: Path) -> None:
+        run_action(consumer, IN_ILLUSTRATION_STYLE="pixel-art", IN_OUTPUT="a.svg")
+        run_action(
+            consumer, IN_ILLUSTRATION_STYLE="pixel-art", IN_SCENERY="false", IN_OUTPUT="b.svg"
+        )
+        a, b = (consumer / "a.svg").read_text(), (consumer / "b.svg").read_text()
+        assert len(b) < len(a) and check_svg(b).ok
+
+    def test_unknown_style_fails_before_any_work(self, consumer: Path) -> None:
+        proc, out = run_action(consumer, IN_ILLUSTRATION_STYLE="sketch")
+        assert proc.returncode == 2 and "Invalid illustration-style" in proc.stderr
+        assert not (consumer / "dist").exists() and "svg-path" not in out.read_text()
+
+    def test_unsupported_combination_is_reported_with_the_reason(self, consumer: Path) -> None:
+        proc, _ = run_action(consumer, IN_ILLUSTRATION_STYLE="pixel-art", IN_LAYOUT="wireframe")
+        assert proc.returncode != 0 and "does not support layout 'wireframe'" in proc.stderr
+        proc, _ = run_action(consumer, IN_ILLUSTRATION_STYLE="pixel-art", IN_VIEW_ANGLE="low")
+        assert proc.returncode != 0 and "view_angle 'low' is only supported" in proc.stderr
+
+    def test_hostile_style_value_never_reaches_a_shell(self, consumer: Path) -> None:
+        proc, _ = run_action(consumer, IN_ILLUSTRATION_STYLE="pixel-art; touch pwned")
+        assert proc.returncode == 2 and not (consumer / "pwned").exists()

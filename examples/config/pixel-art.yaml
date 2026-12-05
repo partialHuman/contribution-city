@@ -1,0 +1,10 @@
+# A retro pixel-art scene: dithered sky, mountains shaped by your monthly activity, a suspension
+# bridge, bushes and the city of your contributions.
+# Use: contribution-city generate --config examples/config/pixel-art.yaml
+theme: sunset-neon           # every theme works; a light theme with a warm accent (profile-light) gets a sunrise
+layout: calendar             # calendar | compact | dense-grid | downtown
+illustration_style: pixel-art
+output: dist/city-pixel-art.svg
+city:
+  show_scenery: true         # false draws only the city on a plain sky and ground
+  show_tooltips: true        # hover text per building when the SVG is inlined in a page

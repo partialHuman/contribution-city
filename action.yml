@@ -22,6 +22,14 @@ inputs:
     description: "Layout: calendar (default), compact, dense-grid, downtown, floating-island or wireframe"
     required: false
     default: "calendar"
+  illustration-style:
+    description: "How the city is drawn: isometric (default) or pixel-art. Independent of theme and layout; pixel-art supports the layouts calendar, compact, dense-grid and downtown."
+    required: false
+    default: "isometric"
+  scenery:
+    description: "pixel-art only: false leaves out the mountains, water, bridge, bushes and road"
+    required: false
+    default: "true"
   appearance:
     description: "fixed (default) or auto. 'auto' adds the theme's light palette (themes: navy-cyan, profile) and follows prefers-color-scheme."
     required: false
@@ -144,6 +152,8 @@ runs:
         IN_USERNAME: ${{ inputs.username }}
         IN_THEME: ${{ inputs.theme }}
         IN_LAYOUT: ${{ inputs.layout }}
+        IN_ILLUSTRATION_STYLE: ${{ inputs.illustration-style }}
+        IN_SCENERY: ${{ inputs.scenery }}
         IN_APPEARANCE: ${{ inputs.appearance }}
         IN_HEIGHT_MODE: ${{ inputs.height-mode }}
         IN_YEARS: ${{ inputs.years }}
@@ -184,6 +194,10 @@ runs:
           calendar|compact|dense-grid|downtown|floating-island|wireframe) ;;
           *) echo "::error title=Invalid layout::layout must be calendar, compact, dense-grid, downtown, floating-island or wireframe" >&2; exit 2 ;;
         esac
+        case "$IN_ILLUSTRATION_STYLE" in
+          isometric|pixel-art) ;;
+          *) echo "::error title=Invalid illustration-style::illustration-style must be isometric or pixel-art" >&2; exit 2 ;;
+        esac
         case "$IN_HEIGHT_MODE" in
           power|linear|sqrt|log) ;;
           *) echo "::error title=Invalid height-mode::height-mode must be power, linear, sqrt or log" >&2; exit 2 ;;
@@ -203,6 +217,7 @@ runs:
         esac
 
         args=(generate --theme "$IN_THEME" --layout "$IN_LAYOUT" --appearance "$IN_APPEARANCE"
+              --illustration-style "$IN_ILLUSTRATION_STYLE"
               --height-mode "$IN_HEIGHT_MODE" --building-style "$IN_BUILDING_STYLE"
               --view-angle "$IN_VIEW_ANGLE" --output "$IN_OUTPUT" --retries "$IN_RETRIES")
 
@@ -226,6 +241,7 @@ runs:
         [ "$IN_TRANSPARENT" = "true" ] && args+=(--transparent)
         [ "$IN_TOOLTIPS" = "false" ] && args+=(--no-tooltips)
         [ "$IN_AUTO_FIT" = "false" ] && args+=(--no-fit)
+        [ "$IN_SCENERY" = "false" ] && args+=(--no-scenery)
 
         if [ -n "$IN_YEARS" ]; then
           IFS=',' read -ra year_list <<< "$IN_YEARS"
