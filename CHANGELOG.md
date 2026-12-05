@@ -1,5 +1,37 @@
 # Changelog
 
+## [Unreleased] - 1.4.0
+
+### Added
+
+- **Illustration styles.** A new `illustration_style` setting (`--illustration-style`, YAML key
+  `illustration_style`, Action input `illustration-style`, `RenderConfig.illustration_style`) that
+  decides *how* the city is drawn. It is independent of the theme, the layout, the height settings
+  and the viewing angle. `isometric` is the default and the original renderer; its output is
+  byte-for-byte unchanged.
+- **`pixel-art` style.** A retro pixel-art scene: dithered sky and sun, mountains shaped by the
+  monthly totals, water, a suspension bridge that ends in a mountain, fluffy bushes, a road, and the
+  city as outlined blocks with lit windows. One building per day with contributions (height from the
+  height preset and mode, colour from the activity level, lit windows from the count), flat lots for
+  empty days, the busiest day as the landmark tower. Works with all 14 themes and the layouts
+  `calendar`, `compact`, `dense-grid` and `downtown`; `profile-light` gets an early-morning scene.
+- `--no-scenery` / `city.show_scenery` / Action input `scenery`: draw only the city.
+- Clear errors for unsupported combinations (layouts `floating-island` and `wireframe`, camera
+  options, tile size, `building_style: solid`, `appearance: auto`, `--smooth`) and a "planned but not
+  available" error for the styles that are designed but not built yet.
+- `docs/illustration-styles.md`, `docs/specs/illustration-styles.md`, a README section, a customization
+  guide section 20, the example `examples/config/pixel-art.yaml` and
+  `examples/workflows/pixel-art-city.yml`, a preview category `previews/illustration-styles/` and
+  gallery-only visual cases for the new style (no baselines yet: approve them with
+  `contribution-city visual approve --yes --case ID` after reviewing the images).
+
+### Notes
+
+- A pixel-art SVG is about 450 KB (about 30 KB compressed). The preview size test has a separate
+  500 KB limit for the `illustration-styles` category; the limit for every other preview is unchanged.
+- The style uses integer arithmetic only (no trigonometry) and sorted output, so the same input gives
+  the same bytes on every platform and in every process.
+
 ## 1.3.0 (2026-11-15)
 
 ### Changed - please read

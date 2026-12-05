@@ -37,6 +37,11 @@ CATEGORIES = (
     ("building-styles", "Building styles", "Detailed (windows, beacons) and solid (plain boxes)."),
     ("viewing-angles", "Viewing angles", "The camera presets, from low to top-down."),
     ("backgrounds", "Backgrounds", "solid, transparent, transparent-sky and auto."),
+    (
+        "illustration-styles",
+        "Illustration styles",
+        "The pixel-art style with three themes (the isometric style is every other category).",
+    ),
 )
 
 # Sample setups per category, so the files within a category differ in one thing only
@@ -44,6 +49,8 @@ HEIGHTS_BASE = {"layout": "dense-grid", "theme": "neon-harbor"}
 STYLES_BASE = {"layout": "dense-grid", "theme": "copper-forge"}
 VIEWS_BASE = {"layout": "dense-grid", "theme": "arctic-glass"}
 BACKGROUNDS_BASE = {"layout": "dense-grid", "theme": "cyberpunk"}
+# pixel-art draws on a 400 x 227 pixel grid: 800 x 454 is exactly 2x, so every pixel is crisp
+STYLE_CANVAS = {"width": 800, "height": 454}
 
 CHECKER_DARK, CHECKER_LIGHT = "#2b3140", "#3a4254"
 
@@ -200,6 +207,18 @@ def preview_specs() -> list[PreviewSpec]:
             _note="Resolves to transparent-sky; carries a dark and a light palette.",
         ),
     ]
+    for theme in ("navy-cyan", "sunset-neon", "profile-light"):
+        specs.append(
+            _spec(
+                "illustration-styles",
+                f"pixel-art-{theme}",
+                f"pixel-art ({theme})",
+                f"--illustration-style pixel-art --theme {theme}",
+                illustration_style="pixel-art",
+                theme=theme,
+                **STYLE_CANVAS,
+            )
+        )
     return specs
 
 
@@ -207,6 +226,7 @@ def preview_specs() -> list[PreviewSpec]:
 
 
 _FLAGS = {
+    "illustration_style": "--illustration-style",
     "theme": "--theme",
     "layout": "--layout",
     "height_preset": "--height-preset",
@@ -227,13 +247,14 @@ def full_cli(spec: PreviewSpec) -> list[str]:
 
     This is the documented configuration: running it on the sample data gives exactly the file.
     """
+    canvas = {**CANVAS, **{k: spec.options[k] for k in ("width", "height") if k in spec.options}}
     args = [
         "--no-tooltips",
         "--no-header",
         "--width",
-        str(CANVAS["width"]),
+        str(canvas["width"]),
         "--height",
-        str(CANVAS["height"]),
+        str(canvas["height"]),
     ]
     args += ["--id-prefix", str(BASE["id_prefix"])]
     for key, flag in _FLAGS.items():
@@ -386,6 +407,7 @@ def readme_blocks(results: list[PreviewResult], root: str = "previews") -> dict[
         "building-styles": grid(by(results, "building-styles"), root, 2),
         "viewing-angles": grid(by(results, "viewing-angles"), root),
         "backgrounds": grid(by(results, "backgrounds"), root),
+        "illustration-styles": grid(by(results, "illustration-styles"), root, 3),
     }
 
 
@@ -406,13 +428,14 @@ def apply_readme(text: str, blocks: dict[str, str]) -> str:
 def category_readme(category: str, title: str, blurb: str, results: list[PreviewResult]) -> str:
     items = by(results, category)
     cols = 3 if len(items) <= 9 else 4
+    cfg = items[0].spec.config()
     lines = [
         f"# {title}",
         "",
         blurb,
         "",
         "Click a preview to open the SVG. Each file was produced by `contribution-city generate` "
-        "with the flags shown under it (plus `--no-tooltips --no-header`, a 720x420 canvas and the "
+        f"with the flags shown under it (plus `--no-tooltips --no-header`, a {cfg.width}x{cfg.height} canvas and the "
         "deterministic sample data described in the [gallery index](../README.md)).",
         "",
         grid(items, "..", cols),
@@ -446,7 +469,9 @@ files, or use the grids in the [root README](../README.md).
 - **Settings:** the default settings, plus the flags printed under each preview. The heights,
   building-style, viewing-angle and background categories use a dense-grid city so towers are easy
   to compare; each category changes one thing only.
-- **Size:** 720x420 canvas, `--no-tooltips`, no header text. Typical file size is 40-90 KB.
+- **Size:** 720x420 canvas (800x454 for the pixel-art previews, exactly 2x its pixel grid),
+  `--no-tooltips`, no header text. Isometric files are typically 40-90 KB; a pixel-art scene is
+  about 450 KB (about 30 KB when served compressed).
 - **Identical output is stored once.** For example the layout `calendar` preview is the same file as
   `themes/navy-cyan.svg`; the grids say "same file as ...".
 - **Transparent previews:** GitHub shows transparency as the page colour, so each transparent file
