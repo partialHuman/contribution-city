@@ -21,12 +21,15 @@ from contribution_city.renderer.presets import (
     VIEW_ANGLES,
     height_factor,
 )
+from contribution_city.renderer.styles import DEFAULT_STYLE, STYLE_NAMES, render_styled
+from contribution_city.renderer.styles.base import warn_style
 from contribution_city.renderer.themes import LevelPalette, Theme, get_light_pair, get_theme
 
 HEIGHT_MODES = ("power", "linear", "sqrt", "log")
 APPEARANCES = ("fixed", "auto")
 LAYOUTS = LAYOUT_NAMES
 BACKGROUND_MODES = ("solid", "transparent", "transparent-sky", "auto")
+ILLUSTRATION_STYLES = STYLE_NAMES
 _ID_PREFIX = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,30}")
 # Element ids used when no id_prefix is configured (kept for backward compatibility)
 _LEGACY_IDS = {
@@ -101,6 +104,11 @@ class RenderConfig:
     auto_fit: bool = True
     # crispEdges gives hard pixel-art edges; False uses smooth anti-aliasing
     pixel_art: bool = True
+    # How buildings and scenery are drawn (see renderer/styles). Independent of theme, layout,
+    # height settings and viewing angle. 'isometric' is the original renderer.
+    illustration_style: str = DEFAULT_STYLE
+    # Styles with a landscape (pixel-art): draw the mountains, water, bridge, bushes and road
+    show_scenery: bool = True
 
 
 def _luminance(hex_color: str) -> float:
@@ -241,6 +249,7 @@ class CityRenderer:
                 f"Invalid id_prefix '{cfg.id_prefix}'. Use letters, digits, '-' or '_' "
                 "(start with a letter, at most 31 characters)."
             )
+        warn_style(cfg)  # raises ValueError for an unknown style or an unsupported combination
         self.layout_spec = LAYOUT_SPECS[cfg.layout.lower()]
         self.background_mode = self._resolve_background()
         self._resolve_heights()
@@ -363,6 +372,8 @@ class CityRenderer:
     def render(self, dataset: ContributionDataSet) -> str:
         """Render contribution dataset into a standalone SVG string."""
         cfg = self.config
+        if cfg.illustration_style != DEFAULT_STYLE:
+            return render_styled(self, dataset)
         self._max_count = dataset.max_count
         grid_items = self._build_grid(dataset)
         iso = self._calculate_projection(grid_items)

@@ -11,6 +11,7 @@ files, or use the grids in the [root README](../README.md).
 | [Building styles](building-styles/README.md) | Detailed (windows, beacons) and solid (plain boxes). | 2 |
 | [Viewing angles](viewing-angles/README.md) | The camera presets, from low to top-down. | 4 |
 | [Backgrounds](backgrounds/README.md) | solid, transparent, transparent-sky and auto. | 4 |
+| [Illustration styles](illustration-styles/README.md) | The pixel-art style with three themes (the isometric style is every other category). | 3 |
 
 ## How these files are made
 
@@ -20,7 +21,9 @@ files, or use the grids in the [root README](../README.md).
 - **Settings:** the default settings, plus the flags printed under each preview. The heights,
   building-style, viewing-angle and background categories use a dense-grid city so towers are easy
   to compare; each category changes one thing only.
-- **Size:** 720x420 canvas, `--no-tooltips`, no header text. Typical file size is 40-90 KB.
+- **Size:** 720x420 canvas (800x454 for the pixel-art previews, exactly 2x its pixel grid),
+  `--no-tooltips`, no header text. Isometric files are typically 40-90 KB; a pixel-art scene is
+  about 450 KB (about 30 KB when served compressed).
 - **Identical output is stored once.** For example the layout `calendar` preview is the same file as
   `themes/navy-cyan.svg`; the grids say "same file as ...".
 - **Transparent previews:** GitHub shows transparency as the page colour, so each transparent file

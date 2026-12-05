@@ -19,6 +19,10 @@ theme: navy-cyan                  # navy-cyan | matrix-green | sunset-neon | mon
                                   # | emerald-matrix | copper-forge | arctic-glass | sunset-grid
 layout: calendar                  # calendar | compact | dense-grid | downtown | floating-island | wireframe
 appearance: fixed                 # fixed | auto  (auto: embed a light palette; navy-cyan and profile only)
+illustration_style: isometric     # isometric | pixel-art  -- HOW the city is drawn. Independent of theme
+                                  # and layout. pixel-art: layouts calendar | compact | dense-grid | downtown;
+                                  # view_angle/view_elevation, tile_*, building_style: solid and
+                                  # appearance: auto are rejected with it (see docs/illustration-styles.md)
 
 city:
   # --- building height ------------------------------------------------------------------------
@@ -57,6 +61,7 @@ city:
 
   # --- file ------------------------------------------------------------------------------------
   show_tooltips: true             # false = smaller file
-  pixel_art: true                 # crisp pixel edges (false = smooth edges)
+  pixel_art: true                 # crisp pixel edges (false = smooth edges; not with pixel-art style)
+  show_scenery: true              # pixel-art only: mountains, water, bridge, bushes, road (false = city only)
   # id_prefix: city               # only when inlining several SVGs into one HTML page
   # custom_title: "My city"       # text of the header (needs show_header)

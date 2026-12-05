@@ -6,8 +6,8 @@
     "height": 420
   },
   "totals": {
-    "previews": 39,
-    "files": 38,
+    "previews": 42,
+    "files": 41,
     "aliases": 1
   },
   "previews": [
@@ -791,6 +791,66 @@
         "theme": "profile"
       },
       "bytes": 46465,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-navy-cyan",
+      "label": "pixel-art (navy-cyan)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme navy-cyan",
+      "file": "illustration-styles/pixel-art-navy-cyan.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "navy-cyan"
+      },
+      "bytes": 400484,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-sunset-neon",
+      "label": "pixel-art (sunset-neon)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme sunset-neon",
+      "file": "illustration-styles/pixel-art-sunset-neon.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "sunset-neon"
+      },
+      "bytes": 400770,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-profile-light",
+      "label": "pixel-art (profile-light)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme profile-light",
+      "file": "illustration-styles/pixel-art-profile-light.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "profile-light"
+      },
+      "bytes": 399364,
       "valid": true,
       "errors": []
     }

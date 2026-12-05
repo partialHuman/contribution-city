@@ -16,6 +16,7 @@ from contribution_city.renderer.presets import (
     LIMITS,
     VIEW_ANGLE_NAMES,
 )
+from contribution_city.renderer.styles import DEFAULT_STYLE, validate_style
 from contribution_city.renderer.svg import (
     APPEARANCES,
     BACKGROUND_MODES,
@@ -101,6 +102,8 @@ class CitySettings:
     show_tooltips: bool = True
     auto_fit: bool = True
     pixel_art: bool = True
+    # Landscape of the styles that have one (pixel-art): mountains, water, bridge, bushes, road
+    show_scenery: bool = True
     # Background mode (solid | transparent | transparent-sky | auto). When set it takes precedence
     # over the legacy ``transparent`` flag.
     background: str | None = None
@@ -182,6 +185,8 @@ class AppConfig:
     theme: str = "navy-cyan"
     layout: str = "calendar"
     appearance: str = "fixed"
+    # How buildings and scenery are drawn (isometric, pixel-art); independent of theme and layout
+    illustration_style: str = DEFAULT_STYLE
     token: str | None = None
     years: list[int] = field(default_factory=list)
     date_from: str | None = None
@@ -226,6 +231,13 @@ class AppConfig:
 
         self.city.validate()
 
+        # Style and the other settings must fit together (readable errors, nothing ignored silently).
+        # Warnings are emitted once, by the renderer.
+        try:
+            validate_style(self.to_render_config())
+        except ValueError as err:
+            raise ConfigError(str(err)) from err
+
     def to_render_config(self) -> RenderConfig:
         """Convert to renderer configuration dataclass."""
         return RenderConfig(
@@ -254,6 +266,8 @@ class AppConfig:
             show_tooltips=self.city.show_tooltips,
             auto_fit=self.city.auto_fit,
             pixel_art=self.city.pixel_art,
+            illustration_style=self.illustration_style,
+            show_scenery=self.city.show_scenery,
             background=self.city.background,
             id_prefix=self.city.id_prefix,
         )
@@ -291,6 +305,7 @@ class AppConfig:
             show_tooltips=bool(city_data.get("show_tooltips", True)),
             auto_fit=bool(city_data.get("auto_fit", True)),
             pixel_art=bool(city_data.get("pixel_art", True)),
+            show_scenery=bool(city_data.get("show_scenery", True)),
             background=(
                 str(city_data["background"]) if city_data.get("background") is not None else None
             ),
@@ -316,6 +331,7 @@ class AppConfig:
             theme=str(data.get("theme", "navy-cyan")),
             layout=str(data.get("layout", "calendar")),
             appearance=str(data.get("appearance", "fixed")),
+            illustration_style=str(data.get("illustration_style", DEFAULT_STYLE)),
             token=data.get("token"),
             years=years,
             date_from=str(date_from) if date_from is not None else None,

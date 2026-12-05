@@ -95,8 +95,11 @@ class TestPreviewGallery:
             svg = path.read_text(encoding="utf-8")
             assert check_svg(svg).ok, res.file
             total += len(svg.encode())
-            assert len(svg.encode()) < 120_000, res.file
-        assert total < 3_000_000
+            # A pixel-art scene is drawn pixel by pixel (about 400 KB, 25 KB compressed); every
+            # other preview keeps the original 120 KB limit.
+            limit = 500_000 if res.spec.category == "illustration-styles" else 120_000
+            assert len(svg.encode()) < limit, res.file
+        assert total < 5_000_000
 
     def test_gallery_is_deterministic(self, tmp_path: Path) -> None:
         a, b = tmp_path / "a", tmp_path / "b"
