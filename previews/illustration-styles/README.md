@@ -1,113 +1,14 @@
 # Illustration styles
 
-Explore Contribution City's illustration styles and theme variations.
+The pixel-art style with all 14 themes (the isometric style is every other category).
 
-## Pixel-art
-
-The pixel-art illustration style is available in 14 themes. Each preview uses the same calendar layout and deterministic sample contribution data, allowing you to compare the palettes and visual treatments.
-
-Click any preview to open its SVG.
+Click a preview to open the SVG. Each file was produced by `contribution-city generate` with the flags shown under it (plus `--no-tooltips --no-header`, a 800x454 canvas and the deterministic sample data described in the [gallery index](../README.md)).
 
 <table>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-navy-cyan.svg"><img src="pixel-art-navy-cyan.svg" width="100%" alt="Pixel art — Navy Cyan"></a>
-<strong>navy-cyan</strong><br>
-<code>--theme navy-cyan</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-matrix-green.svg"><img src="pixel-art-matrix-green.svg" width="100%" alt="Pixel art — Matrix Green"></a>
-<strong>matrix-green</strong><br>
-<code>--theme matrix-green</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-sunset-neon.svg"><img src="pixel-art-sunset-neon.svg" width="100%" alt="Pixel art — Sunset Neon"></a>
-<strong>sunset-neon</strong><br>
-<code>--theme sunset-neon</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-monochrome-slate.svg"><img src="pixel-art-monochrome-slate.svg" width="100%" alt="Pixel art — Monochrome Slate"></a>
-<strong>monochrome-slate</strong><br>
-<code>--theme monochrome-slate</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-solar-amber.svg"><img src="pixel-art-solar-amber.svg" width="100%" alt="Pixel art — Solar Amber"></a>
-<strong>solar-amber</strong><br>
-<code>--theme solar-amber</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-profile.svg"><img src="pixel-art-profile.svg" width="100%" alt="Pixel art — Profile"></a>
-<strong>profile</strong><br>
-<code>--theme profile</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-profile-light.svg"><img src="pixel-art-profile-light.svg" width="100%" alt="Pixel art — Profile Light"></a>
-<strong>profile-light</strong><br>
-<code>--theme profile-light</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-navy-cyan-light.svg"><img src="pixel-art-navy-cyan-light.svg" width="100%" alt="Pixel art — Navy Cyan Light"></a>
-<strong>navy-cyan-light</strong><br>
-<code>--theme navy-cyan-light</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-neon-harbor.svg"><img src="pixel-art-neon-harbor.svg" width="100%" alt="Pixel art — Neon Harbor"></a>
-<strong>neon-harbor</strong><br>
-<code>--theme neon-harbor</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-cyberpunk.svg"><img src="pixel-art-cyberpunk.svg" width="100%" alt="Pixel art — Cyberpunk"></a>
-<strong>cyberpunk</strong><br>
-<code>--theme cyberpunk</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-emerald-matrix.svg"><img src="pixel-art-emerald-matrix.svg" width="100%" alt="Pixel art — Emerald Matrix"></a>
-<strong>emerald-matrix</strong><br>
-<code>--theme emerald-matrix</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-copper-forge.svg"><img src="pixel-art-copper-forge.svg" width="100%" alt="Pixel art — Copper Forge"></a>
-<strong>copper-forge</strong><br>
-<code>--theme copper-forge</code>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<a href="pixel-art-arctic-glass.svg"><img src="pixel-art-arctic-glass.svg" width="100%" alt="Pixel art — Arctic Glass"></a>
-<strong>arctic-glass</strong><br>
-<code>--theme arctic-glass</code>
-</td>
-<td align="center" width="50%">
-<a href="pixel-art-sunset-grid.svg"><img src="pixel-art-sunset-grid.svg" width="100%" alt="Pixel art — Sunset Grid"></a>
-<strong>sunset-grid</strong><br>
-<code>--theme sunset-grid</code>
-</td>
-</tr>
+<tr><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-navy-cyan.svg"><img src="../illustration-styles/pixel-art-navy-cyan.svg" width="100%" alt="pixel-art (navy-cyan)"></a><br><sub><b>pixel-art (navy-cyan)</b><br><code>--illustration-style pixel-art --theme navy-cyan</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-matrix-green.svg"><img src="../illustration-styles/pixel-art-matrix-green.svg" width="100%" alt="pixel-art (matrix-green)"></a><br><sub><b>pixel-art (matrix-green)</b><br><code>--illustration-style pixel-art --theme matrix-green</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-sunset-neon.svg"><img src="../illustration-styles/pixel-art-sunset-neon.svg" width="100%" alt="pixel-art (sunset-neon)"></a><br><sub><b>pixel-art (sunset-neon)</b><br><code>--illustration-style pixel-art --theme sunset-neon</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-monochrome-slate.svg"><img src="../illustration-styles/pixel-art-monochrome-slate.svg" width="100%" alt="pixel-art (monochrome-slate)"></a><br><sub><b>pixel-art (monochrome-slate)</b><br><code>--illustration-style pixel-art --theme monochrome-slate</code></sub></td></tr>
+<tr><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-solar-amber.svg"><img src="../illustration-styles/pixel-art-solar-amber.svg" width="100%" alt="pixel-art (solar-amber)"></a><br><sub><b>pixel-art (solar-amber)</b><br><code>--illustration-style pixel-art --theme solar-amber</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-profile.svg"><img src="../illustration-styles/pixel-art-profile.svg" width="100%" alt="pixel-art (profile)"></a><br><sub><b>pixel-art (profile)</b><br><code>--illustration-style pixel-art --theme profile</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-profile-light.svg"><img src="../illustration-styles/pixel-art-profile-light.svg" width="100%" alt="pixel-art (profile-light)"></a><br><sub><b>pixel-art (profile-light)</b><br><code>--illustration-style pixel-art --theme profile-light</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-navy-cyan-light.svg"><img src="../illustration-styles/pixel-art-navy-cyan-light.svg" width="100%" alt="pixel-art (navy-cyan-light)"></a><br><sub><b>pixel-art (navy-cyan-light)</b><br><code>--illustration-style pixel-art --theme navy-cyan-light</code></sub></td></tr>
+<tr><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-neon-harbor.svg"><img src="../illustration-styles/pixel-art-neon-harbor.svg" width="100%" alt="pixel-art (neon-harbor)"></a><br><sub><b>pixel-art (neon-harbor)</b><br><code>--illustration-style pixel-art --theme neon-harbor</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-cyberpunk.svg"><img src="../illustration-styles/pixel-art-cyberpunk.svg" width="100%" alt="pixel-art (cyberpunk)"></a><br><sub><b>pixel-art (cyberpunk)</b><br><code>--illustration-style pixel-art --theme cyberpunk</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-emerald-matrix.svg"><img src="../illustration-styles/pixel-art-emerald-matrix.svg" width="100%" alt="pixel-art (emerald-matrix)"></a><br><sub><b>pixel-art (emerald-matrix)</b><br><code>--illustration-style pixel-art --theme emerald-matrix</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-copper-forge.svg"><img src="../illustration-styles/pixel-art-copper-forge.svg" width="100%" alt="pixel-art (copper-forge)"></a><br><sub><b>pixel-art (copper-forge)</b><br><code>--illustration-style pixel-art --theme copper-forge</code></sub></td></tr>
+<tr><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-arctic-glass.svg"><img src="../illustration-styles/pixel-art-arctic-glass.svg" width="100%" alt="pixel-art (arctic-glass)"></a><br><sub><b>pixel-art (arctic-glass)</b><br><code>--illustration-style pixel-art --theme arctic-glass</code></sub></td><td align="center" valign="top" width="25%"><a href="../illustration-styles/pixel-art-sunset-grid.svg"><img src="../illustration-styles/pixel-art-sunset-grid.svg" width="100%" alt="pixel-art (sunset-grid)"></a><br><sub><b>pixel-art (sunset-grid)</b><br><code>--illustration-style pixel-art --theme sunset-grid</code></sub></td><td width="25%"></td><td width="25%"></td></tr>
 </table>
-
-## Generate your own
-
-```bash
-contribution-city generate \
-  --input contributions.json \
-  --illustration-style pixel-art \
-  --theme navy-cyan \
-  --layout calendar \
-  --output city.svg
-```
-
-Replace `navy-cyan` with any of the 14 theme names above.
-
----
 
 [Back to the gallery index](../README.md) | [Customization guide](../../examples/README.md)

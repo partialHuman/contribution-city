@@ -88,18 +88,27 @@ class TestPreviewGallery:
                     assert ("heights", f"{preset}-{mode}") in names
 
     def test_every_preview_file_exists_is_valid_and_small(self) -> None:
-        total = 0
+        total = 0  # every preview except the pixel-art category
+        styled_total = styled_files = 0  # one pixel-art preview per theme
         for res in build_previews():
             path = ROOT / "previews" / res.file
             assert path.is_file(), res.file
             svg = path.read_text(encoding="utf-8")
             assert check_svg(svg).ok, res.file
-            total += len(svg.encode())
+            size = len(svg.encode())
+            styled = res.spec.category == "illustration-styles"
             # A pixel-art scene is drawn pixel by pixel (about 400 KB, 25 KB compressed); every
             # other preview keeps the original 120 KB limit.
-            limit = 500_000 if res.spec.category == "illustration-styles" else 120_000
-            assert len(svg.encode()) < limit, res.file
-        assert total < 5_000_000
+            assert size < (500_000 if styled else 120_000), res.file
+            if styled:
+                styled_total += size
+                styled_files += 1
+            else:
+                total += size
+        assert total < 3_000_000  # the original budget for every preview that is not pixel-art
+        # The pixel-art previews scale with the number of themes, so their budget is per file:
+        # none above 500 KB (checked above) and 450 KB on average.
+        assert styled_files and styled_total < 450_000 * styled_files
 
     def test_gallery_is_deterministic(self, tmp_path: Path) -> None:
         a, b = tmp_path / "a", tmp_path / "b"

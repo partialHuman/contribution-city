@@ -6,8 +6,8 @@
     "height": 420
   },
   "totals": {
-    "previews": 42,
-    "files": 41,
+    "previews": 53,
+    "files": 52,
     "aliases": 1
   },
   "previews": [
@@ -815,6 +815,26 @@
       "errors": []
     },
     {
+      "id": "illustration-styles/pixel-art-matrix-green",
+      "label": "pixel-art (matrix-green)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme matrix-green",
+      "file": "illustration-styles/pixel-art-matrix-green.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "matrix-green"
+      },
+      "bytes": 400606,
+      "valid": true,
+      "errors": []
+    },
+    {
       "id": "illustration-styles/pixel-art-sunset-neon",
       "label": "pixel-art (sunset-neon)",
       "category": "illustration-styles",
@@ -835,6 +855,66 @@
       "errors": []
     },
     {
+      "id": "illustration-styles/pixel-art-monochrome-slate",
+      "label": "pixel-art (monochrome-slate)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme monochrome-slate",
+      "file": "illustration-styles/pixel-art-monochrome-slate.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "monochrome-slate"
+      },
+      "bytes": 400550,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-solar-amber",
+      "label": "pixel-art (solar-amber)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme solar-amber",
+      "file": "illustration-styles/pixel-art-solar-amber.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "solar-amber"
+      },
+      "bytes": 400829,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-profile",
+      "label": "pixel-art (profile)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme profile",
+      "file": "illustration-styles/pixel-art-profile.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "profile"
+      },
+      "bytes": 400961,
+      "valid": true,
+      "errors": []
+    },
+    {
       "id": "illustration-styles/pixel-art-profile-light",
       "label": "pixel-art (profile-light)",
       "category": "illustration-styles",
@@ -851,6 +931,146 @@
         "theme": "profile-light"
       },
       "bytes": 399364,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-navy-cyan-light",
+      "label": "pixel-art (navy-cyan-light)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme navy-cyan-light",
+      "file": "illustration-styles/pixel-art-navy-cyan-light.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "navy-cyan-light"
+      },
+      "bytes": 400849,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-neon-harbor",
+      "label": "pixel-art (neon-harbor)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme neon-harbor",
+      "file": "illustration-styles/pixel-art-neon-harbor.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "neon-harbor"
+      },
+      "bytes": 400929,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-cyberpunk",
+      "label": "pixel-art (cyberpunk)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme cyberpunk",
+      "file": "illustration-styles/pixel-art-cyberpunk.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "cyberpunk"
+      },
+      "bytes": 400893,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-emerald-matrix",
+      "label": "pixel-art (emerald-matrix)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme emerald-matrix",
+      "file": "illustration-styles/pixel-art-emerald-matrix.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "emerald-matrix"
+      },
+      "bytes": 400842,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-copper-forge",
+      "label": "pixel-art (copper-forge)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme copper-forge",
+      "file": "illustration-styles/pixel-art-copper-forge.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "copper-forge"
+      },
+      "bytes": 400961,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-arctic-glass",
+      "label": "pixel-art (arctic-glass)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme arctic-glass",
+      "file": "illustration-styles/pixel-art-arctic-glass.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "arctic-glass"
+      },
+      "bytes": 400927,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "id": "illustration-styles/pixel-art-sunset-grid",
+      "label": "pixel-art (sunset-grid)",
+      "category": "illustration-styles",
+      "cli": "--illustration-style pixel-art --theme sunset-grid",
+      "file": "illustration-styles/pixel-art-sunset-grid.svg",
+      "alias_of": null,
+      "checkerboard_companion": null,
+      "settings": {
+        "width": 800,
+        "height": 454,
+        "show_tooltips": false,
+        "show_header": false,
+        "illustration_style": "pixel-art",
+        "theme": "sunset-grid"
+      },
+      "bytes": 400961,
       "valid": true,
       "errors": []
     }
