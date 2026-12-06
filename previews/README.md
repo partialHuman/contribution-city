@@ -11,7 +11,7 @@ files, or use the grids in the [root README](../README.md).
 | [Building styles](building-styles/README.md) | Detailed (windows, beacons) and solid (plain boxes). | 2 |
 | [Viewing angles](viewing-angles/README.md) | The camera presets, from low to top-down. | 4 |
 | [Backgrounds](backgrounds/README.md) | solid, transparent, transparent-sky and auto. | 4 |
-| [Illustration styles](illustration-styles/README.md) | The pixel-art style with three themes (the isometric style is every other category). | 3 |
+| [Illustration styles](illustration-styles/README.md) | The pixel-art style with all 14 themes (the isometric style is every other category). | 14 |
 
 ## How these files are made
 

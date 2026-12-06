@@ -462,7 +462,9 @@ class TestPreviewsAndExamples:
         from contribution_city.previews import full_cli, preview_specs
 
         specs = [s for s in preview_specs() if s.category == "illustration-styles"]
-        assert len(specs) == 3
+        # one preview per registered theme, in registry order
+        assert [s.options["theme"] for s in specs] == list(THEMES)
+        assert len(specs) == len(THEMES) == 14
         for spec in specs:
             args = full_cli(spec)
             assert "--illustration-style" in args and "pixel-art" in args

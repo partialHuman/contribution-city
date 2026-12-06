@@ -40,7 +40,7 @@ CATEGORIES = (
     (
         "illustration-styles",
         "Illustration styles",
-        "The pixel-art style with three themes (the isometric style is every other category).",
+        f"The pixel-art style with all {len(THEMES)} themes (the isometric style is every other category).",
     ),
 )
 
@@ -207,7 +207,8 @@ def preview_specs() -> list[PreviewSpec]:
             _note="Resolves to transparent-sky; carries a dark and a light palette.",
         ),
     ]
-    for theme in ("navy-cyan", "sunset-neon", "profile-light"):
+    # One pixel-art preview per registered theme, so a new theme gets its preview automatically
+    for theme in THEMES:
         specs.append(
             _spec(
                 "illustration-styles",
