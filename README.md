@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
-Turn your GitHub contribution activity into an isometric pixel-art city, rendered as one small,
+Turn your GitHub contribution activity into an isometric or pixel-art city, rendered as one
 deterministic SVG for profile READMEs and dashboards. Each day is a building; busy days grow into
 taller buildings.
 
@@ -12,9 +12,9 @@ taller buildings.
   <img src="previews/layouts/floating-island.svg" alt="A floating-island city in the default theme" width="70%">
 </p>
 
-> **Version note:** this working tree is the **1.3.0** release candidate; the published release is
-> 1.2.0. **1.3.0 changes the default building height** (see [Upgrading](#upgrading-from-120)).
-> Everything else keeps its defaults. [CHANGELOG](CHANGELOG.md) |
+> **Release preparation:** this working tree prepares **v1.4.0**. It is not yet published.
+> Isometric remains the default and preserves the v1.3.0 default output; pixel-art is optional.
+> [CHANGELOG](CHANGELOG.md) |
 > [Customization guide](examples/README.md) | [Preview gallery](previews/README.md)
 
 ## Install

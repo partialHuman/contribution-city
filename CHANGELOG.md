@@ -24,11 +24,13 @@
   `examples/workflows/pixel-art-city.yml`, a preview category `previews/illustration-styles/` and
   gallery-only visual cases for the new style (no baselines yet: approve them with
   `contribution-city visual approve --yes --case ID` after reviewing the images).
+- **Theme previews.** PR #13 adds all 14 reproducible pixel-art theme previews, their preview-manifest
+  entries and the generated README gallery section.
 
 ### Notes
 
-- A pixel-art SVG is about 450 KB (about 30 KB compressed). The preview size test has a separate
-  500 KB limit for the `illustration-styles` category; the limit for every other preview is unchanged.
+- Pixel-art previews are each under 500,000 bytes and average under 450,000 bytes. The existing
+  non-pixel-art preview budget is unchanged.
 - The style uses integer arithmetic only (no trigonometry) and sorted output, so the same input gives
   the same bytes on every platform and in every process.
 

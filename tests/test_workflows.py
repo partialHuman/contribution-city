@@ -65,6 +65,15 @@ class TestRepositoryCi:
         steps = load(".github/workflows/tests.yml")["jobs"]["build"]["steps"]
         assert any("contribution_city.__version__" in s.get("run", "") for s in steps)
 
+    def test_build_job_validates_the_wheel_and_source_archives(self) -> None:
+        steps = load(".github/workflows/tests.yml")["jobs"]["build"]["steps"]
+        commands = "\n".join(step.get("run", "") for step in steps)
+        assert "python -m build --sdist --wheel" in commands
+        assert "python -m twine check --strict" in commands
+        assert "python scripts/verify_distributions.py" in commands
+        assert "pip wheel --no-deps --wheel-dir rebuilt-wheel dist/*.tar.gz" in commands
+        assert "--no-build-isolation" not in commands
+
 
 def _examples() -> list[str]:
     return [p.relative_to(ROOT).as_posix() for p in (ROOT / "examples/workflows").glob("*.yml")]

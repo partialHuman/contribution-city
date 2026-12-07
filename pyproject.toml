@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "contribution-city"
 dynamic = ["version"]
-description = "Transform GitHub contribution activity into beautiful isometric pixel-art cities rendered as SVG."
+description = "Transform GitHub contribution activity into customizable isometric and retro pixel-art cities rendered as SVG."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -54,6 +54,36 @@ Issues = "https://github.com/partialHuman/contribution-city/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/contribution_city"]
+
+[tool.hatch.build.targets.sdist]
+ignore-vcs = true
+only-include = [
+    "src",
+    "tests",
+    "examples/README.md",
+    "examples/config",
+    "examples/config.example.yaml",
+    "examples/sample-contributions.json",
+    "examples/workflows",
+    "previews",
+    "docs/illustration-styles.md",
+    "docs/preview-compact.png",
+    "docs/preview-navy-cyan.png",
+    "docs/preview-profile-dark.png",
+    "docs/preview-profile-light.png",
+    "docs/specs/illustration-styles.md",
+    "docs/visual-testing.md",
+    "docs/gallery/contact-sheet.png",
+    "docs/gallery/manifest.json",
+    "docs/gallery/new-in-1.2.png",
+    ".github/workflows/tests.yml",
+    ".github/workflows/publish-pypi.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "action.yml",
+    "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

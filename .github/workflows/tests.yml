@@ -164,7 +164,13 @@ jobs:
       - name: Build wheel and check the reported version
         run: |
           python -m pip install --upgrade pip
-          pip wheel . --no-deps -w wheelhouse
-          pip install wheelhouse/*.whl
+          python -m pip install build twine
+          python -m build --sdist --wheel --outdir dist
+          python -m twine check --strict dist/*.whl dist/*.tar.gz
+          python scripts/verify_distributions.py dist/*.whl dist/*.tar.gz
+          python -m pip wheel --no-deps --wheel-dir rebuilt-wheel dist/*.tar.gz
+          python -m twine check --strict rebuilt-wheel/*.whl
+          python scripts/verify_distributions.py rebuilt-wheel/*.whl dist/*.tar.gz
+          pip install dist/*.whl
           contribution-city --version
           python -c "import contribution_city; print(contribution_city.__version__)"
