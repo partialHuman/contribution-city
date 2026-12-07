@@ -24,8 +24,8 @@ configurations). A browsable gallery of every option is in [`../previews/`](../p
 
 ## 1. What Contribution City generates
 
-One **SVG image file**. Each day of your GitHub activity becomes a building on an isometric
-(pixel-art style) city grid: more contributions, taller building. The file is small, needs no
+One **SVG image file**. Each day of your GitHub activity becomes a building in an isometric city
+or an optional retro pixel-art scene: more contributions, taller building. The file needs no
 JavaScript, and works in a README, a web page or a slide.
 
 <p align="center">
@@ -95,7 +95,8 @@ jobs:
 4. Click **Commit changes**.
 
 `partialHuman/contribution-city@v1` always picks the newest 1.x release. To freeze a version use a
-tag such as `@v1.3.0` (or a full commit SHA for the strictest setting).
+tag such as `@v1.4.0` (or a full commit SHA for the strictest setting). The v1.4.0 tag will be
+available after the release is published.
 
 ## 4. Enable the workflow and run it
 

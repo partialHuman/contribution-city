@@ -1,5 +1,5 @@
 name: "Contribution City"
-description: "Turn your GitHub contribution activity into an isometric pixel-art city (SVG)."
+description: "Turn your GitHub contribution activity into an isometric or optional pixel-art city (SVG)."
 author: "partialHuman"
 branding:
   icon: "map"

@@ -89,6 +89,8 @@ illustration_style 'minimal-line-art' is planned but not available in this relea
 - A full-year SVG is about 450 KB (about 30 KB compressed, which is what GitHub serves). The scene is
   drawn into a raster and written as one `<path>` per colour; the ordered dithering is what makes
   it larger than an isometric SVG. `--no-tooltips` saves about 30 KB.
+- The checked-in pixel-art previews are each under 500,000 bytes and average under 450,000 bytes.
+  The existing size budget for non-pixel-art previews is unchanged.
 - It contains no scripts, images, `<use>` or external references and passes `check-svg`.
 - Output is deterministic: integer pseudo-random numbers seeded from the date (never Python's salted
   `hash()`), no trigonometry, and sorted output, so the same input gives the same bytes on every
