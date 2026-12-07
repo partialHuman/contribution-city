@@ -12,8 +12,9 @@ taller buildings.
   <img src="previews/layouts/floating-island.svg" alt="A floating-island city in the default theme" width="70%">
 </p>
 
-> **Release preparation:** this working tree prepares **v1.4.0**. It is not yet published.
-> Isometric remains the default and preserves the v1.3.0 default output; pixel-art is optional.
+> **Version 1.4.0:** isometric remains the default and preserves the v1.3.0 default output.
+> The optional pixel-art style supports all 14 themes and four layouts. The v1.3.0 building-height
+> change and upgrade instructions are covered [below](#upgrading-from-120).
 > [CHANGELOG](CHANGELOG.md) |
 > [Customization guide](examples/README.md) | [Preview gallery](previews/README.md)
 

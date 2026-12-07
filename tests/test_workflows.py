@@ -69,6 +69,8 @@ class TestRepositoryCi:
         steps = load(".github/workflows/tests.yml")["jobs"]["build"]["steps"]
         commands = "\n".join(step.get("run", "") for step in steps)
         assert "python -m build --sdist --wheel" in commands
+        assert "python -m pip install build twine pytest" in commands
+        assert "python -m pytest -q scripts/test_distribution_verifier.py" in commands
         assert "python -m twine check --strict" in commands
         assert "python scripts/verify_distributions.py" in commands
         assert "pip wheel --no-deps --wheel-dir rebuilt-wheel dist/*.tar.gz" in commands
